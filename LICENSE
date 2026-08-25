@@ -1,3 +1,18 @@
+This package is covered by two licenses.
+
+  Source code (src/, scripts/, specs/, build output in lib/ except the
+  bundled data)          -> MIT, reproduced below.
+
+  Bundled geographic data (src/data/*.json, embedded in lib/) -> Open
+  Database License (ODbL) v1.0. Attribution is REQUIRED and derivative
+  databases must be shared under the same license. See LICENSE-DATA.
+
+Redistributing this package, or a database derived from its data, carries the
+ODbL obligations regardless of the MIT grant below. The MIT license does not
+and cannot relicense the data.
+
+--------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2021 Alessandro Casazza

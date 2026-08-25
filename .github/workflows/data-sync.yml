@@ -1,0 +1,134 @@
+# Keeps the bundled geographic data in step with upstream.
+#
+# The data sat unchanged from January 2023 to May 2026 while upstream shipped a
+# release every 2-4 weeks, because the reshaping between the two schemas only
+# existed in whoever ran it by hand. This job runs scripts/sync-upstream.mjs and
+# opens the result as a reviewable PR — it never pushes to main.
+#
+# The checks run *here*, before the PR is opened, on purpose: a PR created with
+# GITHUB_TOKEN does not trigger the CI workflow, so a sync PR would otherwise
+# arrive with no test results at all. When they fail the PR is still opened, as
+# a draft — a failing sync is the thing a human most needs to see. Upstream
+# re-translating every Italian province is what that looks like in practice.
+name: Data sync
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Upstream release tag (default: newest one shipping cities)'
+        required: false
+        type: string
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream data
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync data from upstream
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.tag }}" ]; then
+            pnpm sync:data --tag "${{ inputs.tag }}" | tee sync-report.txt
+          else
+            pnpm sync:data | tee sync-report.txt
+          fi
+
+      - name: Stop if upstream brought nothing new
+        id: changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- src/data scripts/upstream.lock.json; then
+            echo "Data already matches upstream; nothing to open."
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=true" >> "$GITHUB_OUTPUT"
+            echo "tag=$(node -p "require('./scripts/upstream.lock.json').tag")" \
+              >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify the new data
+        id: verify
+        if: steps.changed.outputs.any == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          pnpm lint
+          pnpm typecheck
+          pnpm coverage
+          pnpm build
+          pnpm exec attw --pack . --profile node16
+
+      - name: Open the sync PR
+        if: steps.changed.outputs.any == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.changed.outputs.tag }}
+          VERIFIED: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          BRANCH="data/sync-${TAG}"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add src/data scripts/upstream.lock.json
+          git commit -m "chore(data): sync upstream ${TAG}"
+          git push --force origin "$BRANCH"
+
+          {
+            echo "Automated sync of the bundled geographic data to upstream \`${TAG}\`."
+            echo
+            if [ "$VERIFIED" = 'success' ]; then
+              echo "Checks passed on this data (lint, typecheck, tests + coverage, build, attw)."
+            else
+              echo "**Checks FAILED on this data.** Opened as a draft — read the job log"
+              echo "before merging. A failure here usually means upstream changed"
+              echo "something a spec pins, not that the sync is broken."
+            fi
+            echo
+            echo '```'
+            cat sync-report.txt
+            echo '```'
+            echo
+            echo "The data is ODbL v1.0; see LICENSE-DATA. Attribution travels with it."
+          } > pr-body.md
+
+          # A re-run for the same tag reuses the branch, so only create once.
+          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            gh pr edit "$BRANCH" --body-file pr-body.md
+            echo "Updated the existing PR for $BRANCH"
+          else
+            DRAFT=''
+            [ "$VERIFIED" = 'success' ] || DRAFT='--draft'
+            # shellcheck disable=SC2086
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(data): sync upstream ${TAG}" \
+              --body-file pr-body.md \
+              $DRAFT
+          fi
