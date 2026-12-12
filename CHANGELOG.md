@@ -11,25 +11,9 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### BREAKING CHANGES
 
-* cities go 152970 -> 172352 (+24280 / -4898 ids). 2026 of
-the removed ids reappear under a new id with the same name, and 5516 kept
-ids are renamed. Stored city ids may no longer resolve.
-
-
-
-
-
-# [2.0.0](https://github.com/Randagio13/countries-states-cities-service/compare/v1.5.1...v2.0.0) (2026-12-12)
-
-
-* fix!: separate ODbL data license and sync data to upstream v6.4.0 (#43) ([26c2b68](https://github.com/Randagio13/countries-states-cities-service/commit/26c2b6856a037f0ef01bfd430041830c48b7c441)), closes [#43](https://github.com/Randagio13/countries-states-cities-service/issues/43) [#42](https://github.com/Randagio13/countries-states-cities-service/issues/42)
-
-
-### BREAKING CHANGES
-
-* cities go 152970 -> 172352 (+24280 / -4898 ids). 2026 of
-the removed ids reappear under a new id with the same name, and 5516 kept
-ids are renamed. Stored city ids may no longer resolve.
+* the package license changes from `MIT` to `MIT AND ODbL-1.0`: the bundled data is ODbL v1.0 and needs the attribution in `LICENSE-DATA`.
+* data synced to upstream `v6.4.0-export.1`: cities go 156025 -> 172352 (+24283 / -7956 ids). The removals include 3057 US counties upstream had filed as cities; 3088 removed ids reappear under a new id with the same name, and 5516 kept ids are renamed. Stored city ids may no longer resolve.
+* currencies follow current ISO 4217 (#42): BG EUR, SL SLE, ZW ZWG, CW/SX XCG, CG XAF.
 
 
 
