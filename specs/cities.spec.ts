@@ -18,7 +18,7 @@ describe('Cities.getCities', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Airole')
-    expect(c).toHaveLength(66)
+    expect(c).toHaveLength(71)
   })
   it('Get italians cities', () => {
     const c = Cities.getCities({
@@ -29,7 +29,7 @@ describe('Cities.getCities', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Agrigento')
-    expect(c).toHaveLength(9852)
+    expect(c).toHaveLength(10219)
   })
   it('Get italians cities and sort by asc', () => {
     const c = Cities.getCities({
@@ -43,7 +43,7 @@ describe('Cities.getCities', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Agrigento')
-    expect(c).toHaveLength(9852)
+    expect(c).toHaveLength(10219)
   })
   it('Get italians cities and sort by desc', () => {
     const c = Cities.getCities({
@@ -57,7 +57,7 @@ describe('Cities.getCities', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Zepponami')
-    expect(c).toHaveLength(9852)
+    expect(c).toHaveLength(10219)
   })
   it('Get italians cities and sort by alphabetic name', () => {
     const c = Cities.getCities({
@@ -72,6 +72,6 @@ describe('Cities.getCities', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Abano Terme')
-    expect(c).toHaveLength(9852)
+    expect(c).toHaveLength(10219)
   })
 })

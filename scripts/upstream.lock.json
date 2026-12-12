@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/dr5hn/countries-states-cities-database",
+  "license": "ODbL-1.0",
+  "attribution": "Data by Countries States Cities Database https://github.com/dr5hn/countries-states-cities-database | ODbL v1.0",
+  "tag": "v6.4.0-export.1",
+  "released_at": "2026-12-07T09:48:16Z",
+  "counts": {
+    "countries": 250,
+    "states": 5327,
+    "cities": 172352
+  },
+  "sources": {
+    "json/countries.json": {
+      "bytes": 506458,
+      "sha256": "43df689ce9303665de103f0643b2b633adb1dca8320bf49db5d1df4b30c3a182"
+    },
+    "json/states.json": {
+      "bytes": 6626736,
+      "sha256": "698fee214a1b41e17c46a16bc9f88cc71e44a8474f2cb6deb84d1d99a36d9e61"
+    },
+    "json-cities.json.gz": {
+      "bytes": 24621846,
+      "sha256": "fb662bafe61186a49afaae471a5f3eace077555f9175a89fbd25bf742ca2b441"
+    }
+  }
+}

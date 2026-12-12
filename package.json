@@ -8,7 +8,7 @@
     "url": "https://github.com/Randagio13/countries-states-cities-service/issues"
   },
   "repository": "https://github.com/Randagio13/countries-states-cities-service.git",
-  "license": "MIT",
+  "license": "MIT AND ODbL-1.0",
   "type": "module",
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
@@ -42,7 +42,9 @@
   ],
   "files": [
     "lib",
-    "package.json"
+    "package.json",
+    "LICENSE",
+    "LICENSE-DATA"
   ],
   "engines": {
     "node": ">=18"
@@ -60,6 +62,7 @@
     "coverage": "vitest run --coverage",
     "prepare": "pnpm build",
     "optimize-data": "node scripts/optimize-data.js",
+    "sync:data": "node --max-old-space-size=8192 scripts/sync-upstream.mjs",
     "release": "lerna version --conventional-commits",
     "publish:from-git": "lerna publish from-git --yes"
   },

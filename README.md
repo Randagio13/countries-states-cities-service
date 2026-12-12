@@ -267,7 +267,16 @@ for every later call in the process — `Cities` worst of all, since it memoises
 
 ## Data source
 
-Geographic data is sourced from [dr5hn/countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) and bundled at build time — no network calls, no external API, no rate limits.
+Geographic data comes from [dr5hn/countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) and is bundled at build time — no network calls, no external API, no rate limits.
+
+What ships here is a **reshaped subset** of upstream, not a copy: field selection and names differ, `state_code` maps from upstream `iso2`, `is_region` is derived from upstream `type`, and state translations are narrowed to Italian to stay inside the bundle budget. That mapping lives in [`scripts/sync-upstream.mjs`](scripts/sync-upstream.mjs) — refreshing the data is `pnpm sync:data` and a diff to review, and a scheduled job opens that PR weekly.
+
+The exact upstream release the current data was built from, with checksums, is recorded in [`scripts/upstream.lock.json`](scripts/upstream.lock.json).
+
+```
+Data by Countries States Cities Database
+https://github.com/dr5hn/countries-states-cities-database | ODbL v1.0
+```
 
 ---
 
@@ -290,7 +299,24 @@ Have a question or found a bug? Ping me on [Twitter / X](https://twitter.com/ran
 
 ## License
 
-[MIT](LICENSE) © [Alessandro Casazza](https://github.com/Randagio13)
+Two licenses, covering different things.
+
+| | |
+| --- | --- |
+| Source code | [MIT](LICENSE) © [Alessandro Casazza](https://github.com/Randagio13) |
+| Bundled geographic data | [Open Database License (ODbL) v1.0](LICENSE-DATA), inherited from upstream |
+
+The MIT grant does not — and cannot — relicense the data. The ODbL requires
+attribution and applies share-alike to derivative databases; commercial use,
+modification and redistribution are all permitted. If you redistribute this
+package, or a database built from its data, carry this notice:
+
+```
+Data by Countries States Cities Database
+https://github.com/dr5hn/countries-states-cities-database | ODbL v1.0
+```
+
+[LICENSE-DATA](LICENSE-DATA) holds the binding text.
 
 ---
 
