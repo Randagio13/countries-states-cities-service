@@ -67,7 +67,7 @@ describe('States.getStates', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Abruzzo')
-    expect(c).toHaveLength(126)
+    expect(c).toHaveLength(129)
   })
   it('Get italians regions and locale', () => {
     const c = States.getStates({
@@ -92,7 +92,7 @@ describe('States.getStates', () => {
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
     expect(c[0]?.name).toBe('Agrigento')
-    expect(c).toHaveLength(111)
+    expect(c).toHaveLength(114)
   })
   it('Get italians provinces and locale', () => {
     const plain = States.getStates({
@@ -110,7 +110,7 @@ describe('States.getStates', () => {
     })
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
-    expect(c).toHaveLength(111)
+    expect(c).toHaveLength(114)
 
     // Every name is that province's Italian translation, positionally.
     expect(c.map(state => state.name)).toEqual(
@@ -147,7 +147,7 @@ describe('States.getStates', () => {
     })
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
-    expect(c).toHaveLength(111)
+    expect(c).toHaveLength(114)
     // `asc` leaves the dataset order alone — it is the identity mode.
     expect(c).toEqual(States.getStates({ filters, locale: 'it' }))
   })
@@ -162,7 +162,7 @@ describe('States.getStates', () => {
     })
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
-    expect(c).toHaveLength(111)
+    expect(c).toHaveLength(114)
     // `desc` reverses the dataset order; it does not sort by name.
     expect(c).toEqual(
       [...States.getStates({ filters, locale: 'it' })].reverse()
@@ -182,7 +182,7 @@ describe('States.getStates', () => {
     })
     expect(c).toBeDefined()
     expect(c[0]).toHaveProperty('name')
-    expect(c).toHaveLength(111)
+    expect(c).toHaveLength(114)
 
     const firstByCode = [...italianProvinces].sort((a, b) =>
       a.state_code.localeCompare(b.state_code)

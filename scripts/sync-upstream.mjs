@@ -196,7 +196,18 @@ const sources = {
 
 const countries = JSON.parse(countriesRaw.toString('utf8')).map(mapCountry)
 const states = JSON.parse(statesRaw.toString('utf8')).map(mapState)
-const cities = JSON.parse(gunzipSync(citiesGz).toString('utf8')).map(mapCity)
+// shortcut: cities upstream files with no state (e.g. EH since v6.x, which has
+// no states) are dropped, since the packed format needs one; support a null
+// state_code if users ask for them.
+const cities = JSON.parse(gunzipSync(citiesGz).toString('utf8'))
+  .map(mapCity)
+  .filter(c => {
+    if (c.state_code != null) return true
+    console.warn(
+      `  skipping stateless city ${c.id} ${c.name} (${c.country_code})`
+    )
+    return false
+  })
 
 // A city whose (country_code, state_code) pair does not resolve would be
 // silently mis-assigned by the columnar packing, so refuse the sync instead of
