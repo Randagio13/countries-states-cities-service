@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/Randagio13/countries-states-cities-service/compare/v1.5.1...v2.0.0) (2026-12-12)
+
+
+* fix!: separate ODbL data license and sync data to upstream v6.4.0 (#43) ([26c2b68](https://github.com/Randagio13/countries-states-cities-service/commit/26c2b6856a037f0ef01bfd430041830c48b7c441)), closes [#43](https://github.com/Randagio13/countries-states-cities-service/issues/43) [#42](https://github.com/Randagio13/countries-states-cities-service/issues/42)
+
+
+### BREAKING CHANGES
+
+* cities go 152970 -> 172352 (+24280 / -4898 ids). 2026 of
+the removed ids reappear under a new id with the same name, and 5516 kept
+ids are renamed. Stored city ids may no longer resolve.
+
+
+
+
+
+# [2.0.0](https://github.com/Randagio13/countries-states-cities-service/compare/v1.5.1...v2.0.0) (2026-12-12)
+
+
+* fix!: separate ODbL data license and sync data to upstream v6.4.0 (#43) ([26c2b68](https://github.com/Randagio13/countries-states-cities-service/commit/26c2b6856a037f0ef01bfd430041830c48b7c441)), closes [#43](https://github.com/Randagio13/countries-states-cities-service/issues/43) [#42](https://github.com/Randagio13/countries-states-cities-service/issues/42)
+
+
+### BREAKING CHANGES
+
+* cities go 152970 -> 172352 (+24280 / -4898 ids). 2026 of
+the removed ids reappear under a new id with the same name, and 5516 kept
+ids are renamed. Stored city ids may no longer resolve.
+
+
+
+
+
 ## [1.5.1](https://github.com/Randagio13/countries-states-cities-service/compare/v1.5.0...v1.5.1) (2026-07-29)
 
 **Note:** Version bump only for package countries-states-cities-service
