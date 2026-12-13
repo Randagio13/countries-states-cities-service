@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+From 2.0.0 onwards, release notes live in [GitHub Releases](https://github.com/Randagio13/countries-states-cities-service/releases); this file is no longer updated after 2.0.0.
+
 # [2.0.0](https://github.com/Randagio13/countries-states-cities-service/compare/v1.5.1...v2.0.0) (2026-12-12)
 
 
@@ -47,14 +49,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
-## [1.4.2](https://github.com/Randagio13/countries-states-cities-service/compare/v1.4.1...v1.4.2) (2026-07-21)
-
-**Note:** Version bump only for package countries-states-cities-service
-
-
-
-
-
 ## [1.4.1](https://github.com/Randagio13/countries-states-cities-service/compare/v1.4.0...v1.4.1) (2026-05-26)
 
 
@@ -62,34 +56,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **ci:** skip publish if version already exists on npm ([44a55d6](https://github.com/Randagio13/countries-states-cities-service/commit/44a55d61629b83b1f64778e2565b75b30fb654c9))
 * resolve all audit vulnerabilities by upgrading dev deps ([#27](https://github.com/Randagio13/countries-states-cities-service/issues/27)) ([65a201f](https://github.com/Randagio13/countries-states-cities-service/commit/65a201f415e0981d4e13fa87d561d8fea4a1fe21))
-
-
-
-
-
-## [1.4.1](https://github.com/Randagio13/countries-states-cities-service/compare/v1.4.0...v1.4.1) (2026-05-26)
-
-
-### Bug Fixes
-
-* **ci:** skip publish if version already exists on npm ([44a55d6](https://github.com/Randagio13/countries-states-cities-service/commit/44a55d61629b83b1f64778e2565b75b30fb654c9))
-* resolve all audit vulnerabilities by upgrading dev deps ([#27](https://github.com/Randagio13/countries-states-cities-service/issues/27)) ([65a201f](https://github.com/Randagio13/countries-states-cities-service/commit/65a201f415e0981d4e13fa87d561d8fea4a1fe21))
-
-
-
-
-
-# [1.4.0](https://github.com/Randagio13/countries-states-cities-service/compare/v1.3.4...v1.4.0) (2026-05-25)
-
-
-### Bug Fixes
-
-* **lerna:** remove deprecated useWorkspaces option ([187772f](https://github.com/Randagio13/countries-states-cities-service/commit/187772fb726cfe9e338ccf32f9da6d62d0908f4c))
-
-
-### Features
-
-* modernize toolchain, eliminate dependencies, optimize bundle ([#16](https://github.com/Randagio13/countries-states-cities-service/issues/16)) ([77f4d27](https://github.com/Randagio13/countries-states-cities-service/commit/77f4d2706d34a621f99cdb941c7a84df8240e650))
 
 
 
@@ -164,25 +130,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Features
 
 * Add coverage to specs ([e51451b](https://github.com/Randagio13/countries-states-cities-service/commit/e51451b430d05a8d7f10ff23d23a83d3e520f640))
-
-# [1.3.0-alpha.2](https://github.com/Randagio13/countries-states-cities-service/compare/v1.3.0-alpha.1...v1.3.0-alpha.2) (2021-10-27)
-
-
-### Bug Fixes
-
-* Rewrite build command ([e0cd756](https://github.com/Randagio13/countries-states-cities-service/commit/e0cd756d6096fe28156737c3d89415a5742ccc57))
-
-
-### Features
-
-* Add coverage to specs ([e51451b](https://github.com/Randagio13/countries-states-cities-service/commit/e51451b430d05a8d7f10ff23d23a83d3e520f640))
-
-# [1.3.0-alpha.2](https://github.com/Randagio13/countries-states-cities-service/compare/v1.3.0-alpha.1...v1.3.0-alpha.2) (2021-10-27)
-
-
-### Bug Fixes
-
-* Rewrite build command ([e0cd756](https://github.com/Randagio13/countries-states-cities-service/commit/e0cd756d6096fe28156737c3d89415a5742ccc57))
 
 # [1.3.0-alpha.1](https://github.com/Randagio13/countries-states-cities-service/compare/v1.2.1...v1.3.0-alpha.1) (2021-10-26)
 

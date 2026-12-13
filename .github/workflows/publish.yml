@@ -29,6 +29,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build package
         run: pnpm build
+      - name: Run tests
+        run: pnpm test
+      - name: Check published type resolution
+        run: pnpm exec attw --pack . --profile node16
       - name: Publish PRERELEASE
         if: github.event.release.prerelease
         run: pnpm publish --tag next --no-git-checks --access public
