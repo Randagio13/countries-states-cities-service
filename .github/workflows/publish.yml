@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: "https://registry.npmjs.org"
           cache: pnpm
       # npm >= 11.5.1 is required for trusted publishing (OIDC) on npmjs.
       - name: Update npm
@@ -37,5 +37,5 @@ jobs:
         if: github.event.release.prerelease
         run: pnpm publish --tag next --no-git-checks --access public
       - name: Publish PRODUCTION
-        if: '!github.event.release.prerelease'
+        if: "!github.event.release.prerelease"
         run: pnpm publish --no-git-checks --access public

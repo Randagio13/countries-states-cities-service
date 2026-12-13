@@ -224,11 +224,11 @@ const sorted = Cities.getCities({ sort: { mode: 'alphabetical', key: 'name' } })
 
 All three services support the same sort options:
 
-| Mode           | Description                                          |
-| -------------- | ---------------------------------------------------- |
-| `asc`          | Bundled order, unchanged (default)                   |
-| `desc`         | Bundled order reversed — **not** a descending sort    |
-| `alphabetical` | Locale-aware ascending sort by any key               |
+| Mode           | Description                                        |
+| -------------- | -------------------------------------------------- |
+| `asc`          | Bundled order, unchanged (default)                 |
+| `desc`         | Bundled order reversed — **not** a descending sort |
+| `alphabetical` | Locale-aware ascending sort by any key             |
 
 ```typescript
 { sort: { mode: 'alphabetical', key: 'name' } }
@@ -239,7 +239,7 @@ All three services support the same sort options:
 > **`desc` reverses, it does not sort.** It hands back the bundled order
 > backwards. Countries and states happen to ship name-ordered, so there `desc`
 > looks like reverse-alphabetical — but cities ship grouped by state and
-> alphabetical *within* each state, so reversing them is not a global ordering.
+> alphabetical _within_ each state, so reversing them is not a global ordering.
 > For a genuine descending sort, sort ascending and reverse the result:
 >
 > ```typescript
@@ -301,9 +301,9 @@ Have a question or found a bug? Ping me on [Twitter / X](https://twitter.com/ran
 
 Two licenses, covering different things.
 
-| | |
-| --- | --- |
-| Source code | [MIT](LICENSE) © [Alessandro Casazza](https://github.com/Randagio13) |
+|                         |                                                                            |
+| ----------------------- | -------------------------------------------------------------------------- |
+| Source code             | [MIT](LICENSE) © [Alessandro Casazza](https://github.com/Randagio13)       |
 | Bundled geographic data | [Open Database License (ODbL) v1.0](LICENSE-DATA), inherited from upstream |
 
 The MIT grant does not — and cannot — relicense the data. The ODbL requires
