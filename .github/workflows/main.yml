@@ -34,4 +34,3 @@ jobs:
         run: pnpm build
       - name: Check published type resolution
         run: pnpm exec attw --pack . --profile node16
-
