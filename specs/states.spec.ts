@@ -82,7 +82,7 @@ describe('States.getStates', () => {
     expect(c[0]?.name).toBe('Abruzzo')
     expect(c).toHaveLength(15)
   })
-  it('Get italians provinces and locale', () => {
+  it('Get italians provinces', () => {
     const c = States.getStates({
       filters: {
         country_code: 'IT',
