@@ -63,13 +63,12 @@
     "prepare": "pnpm build",
     "optimize-data": "node scripts/optimize-data.js",
     "sync:data": "node --max-old-space-size=8192 scripts/sync-upstream.mjs",
-    "release": "lerna version --conventional-commits"
+    "release": "pnpm dlx lerna@10 version --conventional-commits"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.5.5",
     "@vitest/coverage-v8": "^5.1.2",
-    "lerna": "^10.1.3",
     "tsdown": "^0.23.10",
     "typescript": "^7.0.2",
     "vite": "^8.1.5",
